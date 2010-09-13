@@ -1,1 +1,27 @@
 This wiki is a space for planning functionality and building documentation.
+
+h3. How to contribute to this project
+
+h4. Use it
+
+Yes, just install the software and see how it works. Think about how it might work better and what would improve how it works for you.
+
+h4. Have an idea
+
+Document your idea in these pages. Where possible include pictures, screenshots and other information to flesh out the idea.
+
+h4. Write code
+
+Fork the project here on github and write an enhancement to the project.
+
+h4. Report bugs
+
+Use the bug tracker (issues at the top of the page) and report problems in as much detail as you can.
+
+h4. Help with the documentation
+
+This is always an area which is falling behind and much help is appreciated here.
+
+h4. Clean up the html/css
+
+Even if you don't know Ruby coding, perhaps you are able to fork the project and help with the cleanup of html. We want to eliminate Prototype, use html tables only when appropriate and make the css clear and readable.
