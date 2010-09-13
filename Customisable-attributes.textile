@@ -1,6 +1,4 @@
-* This feature has now been implemented *
-
-h2. Customisable attributes
+bq. This feature has now been implemented.
 
 h3. Current problems
 
