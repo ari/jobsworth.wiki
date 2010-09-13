@@ -70,7 +70,7 @@ In this edit view, the role is given the ability to view tasks up to the level o
 
 !http://new.clockingit.com/sites/default/files/images/schema.png!
 
-!http://new.clockingit.com/sites/default/files/images/access-control-admin.png!
+!http://new.clockingit.com/sites/default/files/images/Picture%201.png!
 
 
 h3. Mockups
