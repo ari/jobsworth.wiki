@@ -5,3 +5,4 @@ Here are a few features planned for addition.
 * [[email integration for new tasks]]  
 * [[read and unread status]]  COMPLETE
 * [[resource management]]  COMPLETE
+* [[searching]]
