@@ -8,7 +8,7 @@ Yes, just install the software and see how it works. Think about how it might wo
 
 h4. Have an idea
 
-Document your idea in these pages. Where possible include pictures, screenshots and other information to flesh out the idea.
+Document your idea in these pages. Where possible include pictures, screenshots and other information to flesh out the idea. Some existing planning pages are here: [[development planning]]. Feel free to add your own.
 
 h4. Write code
 
