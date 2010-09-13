@@ -1,3 +1,5 @@
+*This feature has now been implemented.*
+
 h2. Problems of the existing interface
 
 * the current search is sophisticated, but much too slow to use
