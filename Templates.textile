@@ -1,0 +1,14 @@
+Add an option to make a copy of a project on the project editing page
+
+Right now there are three option while editing a project:
+
+Complete Project
+View Tasks
+Delete Project
+
+One more could be added
+
+Copy Project
+
+Once selected a dialog will show up asking for a _Name_ for the copy and _Save_ and _Cancel_ buttons.
+Clicking on _Save_ will create a new project called _Name_ with all milestones, tasks and assignments from the original project.
