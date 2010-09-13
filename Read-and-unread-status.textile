@@ -1,4 +1,4 @@
-bq. This feature has now been implemented
+*This feature has now been implemented.*
 
 h3. Current problem
 
