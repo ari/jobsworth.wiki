@@ -1,0 +1,17 @@
+The search tool needs to be much easier to use and more sophisticated.
+
+h2. Searched data
+
+* tasks
+* users
+* clients
+* resources
+* messages (comments)
+
+h2. User interface
+
+Firstly, an Ajax style interface is vital. That is, typing in the search box shows a live list which changes for each keypress. That will require a fast search engine.
+
+Secondly, the results need to be grouped nicely by data type (tasks, users, etc). For example, go to http://www.apple.com/ and type "phone". See how the results are nicely grouped and there is a little context for each item. Naturally we don't have pictures.
+
+If more than 5 results are found in each category then the remainder are suppressed and '23 more results...' shown at the bottom of that data type. Clicking on this displays all the results *for that data type only* in the search result view.
