@@ -1,3 +1,6 @@
+*This feature is no longer planned to be implemented. A different approach to access control was chosen by Ari and implemented in March 2010.*
+
+
 h2. Per object access control
 
 At the moment access control is mostly per entity. That is, a user might have the right to edit milestones, but there is no level of control over which milestones they can edit. The only object level access currently implemented is on the project entity. While useful, this means it is not possible to have people included on a project who are able to view some tasks and not others. This proposal extends that implementation across other entities and makes it more flexible.
