@@ -12,7 +12,7 @@ Link work_logs to an email_addresses instead of users
   * Create migration to rename user_id to email_address_id in work_logs table.
   * Change value of email_address_id for existing work_logs. The value of email_address_id should be default user email_address We can use single SQL command to change it: “UPDATE work_logs SET email_address_id = (select email_addresses.id FROM email_addresses WHERE email_addresses .default = 1 and email_addresses .user_id = work_logs.email_address_id)”
   * Change model relation in Worklog .rb : WorkLog doesn't belong to User anymore, but to EmailAddress
-  * Change model relation in User.rb : Remove "has_many :worklogs" 
+  * Change model relation in User.rb : Remove "has_many :worklogs"  or add "has_many :work_logs, :trough=>:email_addresses"
   * Change model relation in EmailAddress.rb : Add "has_many :work_logs"
 
 Link emails to email_addresses instead of users
