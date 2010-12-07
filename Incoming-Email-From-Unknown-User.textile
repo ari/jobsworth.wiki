@@ -35,3 +35,39 @@ Change / Add some codes in work_log.rb :
 Modify Mailman. rb
   * Since we can get an incoming email from someone not in our system, We have to make sure Notifications.unknown_from_address is only used for task creation
   * Since email doesn't belongs to user anymore , we have to change user related codes for email instance. (ex : replace “e.user” with “e.email_address”)
+
+h3. Database Schemas
+
+create_table "email_addresses", :force => true do |t|
+    t.string "email"
+    t.boolean "default"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+create_table "emails", :force => true do |t|
+    t.string "to"
+    t.string "subject"
+    t.text "body"
+    t.integer "company_id"
+    t.integer "email_address_id", :null => false
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+ create_table "work_logs", :force => true do |t|
+    t.integer "email_address_id", :default => 0, :null => false
+    t.integer "task_id"
+    t.integer "project_id", :default => 0, :null => false
+    t.integer "company_id", :default => 0, :null => false
+    t.integer "customer_id", :default => 0, :null => false
+    t.datetime "started_at", :null => false
+    t.integer "duration", :default => 0, :null => false
+    t.text "body"
+    t.integer "log_type", :default => 0
+    t.integer "paused_duration", :default => 0
+    t.boolean "comment", :default => false
+    t.datetime "exported"
+    t.boolean "approved"
+    t.integer "access_level_id", :default => 1
+  end
