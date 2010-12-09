@@ -8,21 +8,33 @@ Move WorkLog association from User to EmailAddress
 
 h3. Implementation
 
-Link work_logs to an email_addresses instead of users
-  * Create migration to rename user_id to email_address_id in work_logs table.
-  * Change value of email_address_id for existing work_logs. The value of email_address_id should be default user email_address We can use single SQL command to change it: “UPDATE work_logs SET email_address_id = (select email_addresses.id FROM email_addresses WHERE email_addresses .default = 1 and email_addresses .user_id = work_logs.email_address_id)”
-  * Change model relation in Worklog .rb : WorkLog doesn't belong to User anymore, but to EmailAddress
-  * Change model relation in User.rb : Remove "has_many :worklogs"  or add "has_many :work_logs, :trough=>:email_addresses"
-  * Change model relation in EmailAddress.rb : Add "has_many :work_logs"
+Link work_logs to an email_addresses instead of users. But if user who adds a worklog doesn't have an email address at all, keep to link work_logs to users. (polymorphic association).
+  * Create migration to rename user_id to worklogable_id and add worklogable_type in work_logs table.
+  * Change value of worklogable_id and worklogable_type for existing work_logs. We will use 2 SQL commands to implement it.
+    IF user doesn't have email address. No need to change worklogable_id but the value of worklogable_type should be "User" 
+    We can use this SQL query : <br/>
+    <pre>UPDATE work_logs 
+    SET worklogable_type = 'User' 
+    WHERE work_logs.worklogable_id NOT IN (SELECT user_id FROM email_addresses)</pre><br/>
+    IF user has email address. The value of worklogable_id should be default user's email_address and worklogable_type = "EmailAddress".
+    We can use this SQL query :<br/>
+    <pre>UPDATE work_logs 
+    SET worklogable_type = 'EmailAddress', worklogable_id = (SELECT email_addresses.id FROM email_addresses 
+    WHERE email_addresses.user_id = work_logs.worklogable_id AND email_addresses .default = 1) 
+    WHERE worklogable_type != 'User'</pre>
 
-Link emails to email_addresses instead of users
-  * Create migration to rename user_id to email_address_id in emails table.
-  * Change value of email_address_id for existing emails. We can use single SQL command to change it : “UPDATE emails SET email_address_id = (select email_addresses.id FROM email_addresses WHERE email_addresses.email = emails.from)”
-  * Remove “from” field in emails table
-  * Change model relation in EmailAddress :  Email doesn't belong to user anymore, but to email_address.
-  * Change model relation in User.rb : Remove "has_many :received_from_emails, :class => 'Email'"  
-  * Change model relation   Email.rb : Add "has_many :received_from_emails"
-
+  * Change model relation in Worklog .rb, User.rb, EmailAddress.rb
+<pre>class WorkLog < ActiveRecord::Base
+  belongs_to :worklogable, :polymorphic => true
+end
+class EmailAddress < ActiveRecord::Base
+  has_many :work_logs, :as => :worklogable
+end
+class User < ActiveRecord::Base
+  has_many :work_logs, :as => :worklogable
+end
+ </pre>
+   
 When we get an incoming email from someone not in our system :
   * Create new email_address and link work_log to new email address. but we don't yet know who they are. (user_id will be null)
   * In Task History view, we will display “Unknown User (user@domain.com)”
@@ -30,12 +42,11 @@ When we get an incoming email from someone not in our system :
 
 Change / Add some codes in work_log.rb : 
   * WorkLog instance should be able to call "user" method. Since WorkLog doesn't belong to User anymore, To prevent broken page (task list page), we need to create “user” method. “user” method will return owner of work_log's email address
-  * Modify “build_work_added_or_comment” method 
+  * Rename “build_work_added_or_comment” to a better name and modify the codes
 
 Modify Mailman. rb
   * Since we can get an incoming email from someone not in our system, We have to make sure Notifications.unknown_from_address is only used for task creation
-  * Since email doesn't belongs to user anymore , we have to change user related codes for email instance. (ex : replace “e.user” with “e.email_address”)
-
+  
 h3. Database Schemas
 
 <pre>
@@ -46,18 +57,9 @@ create_table "email_addresses", :force => true do |t|
    t.datetime "updated_at"
 end
 
-create_table "emails", :force => true do |t|
-   t.string "to"
-   t.string "subject"
-   t.text "body"
-   t.integer "company_id"
-   t.integer "email_address_id", :null => false
-   t.datetime "created_at"
-   t.datetime "updated_at"
-end
-
 create_table "work_logs", :force => true do |t|
-   t.integer "email_address_id", :default => 0, :null => false
+   t.integer "worklogable_id", :default => 0, :null => false
+   t.string "worklogable_type", :null => false    
    t.integer "task_id"
    t.integer "project_id", :default => 0, :null => false
    t.integer "company_id", :default => 0, :null => false
