@@ -11,7 +11,6 @@ h3. Implementation
 Link work_logs to an email_addresses and user at the same time in Mailman 
   * Create migration to add email_address_id in work_logs table.
   * Change model relation in Worklog .rb, User.rb, EmailAddress.rb.
-<pre>
 ```ruby
 class WorkLog < ActiveRecord::Base
   belongs_to :email_address
@@ -26,9 +25,7 @@ class User < ActiveRecord::Base
   has_many :work_logs
 end
 ```
-</pre>
   * In WorkLog model, Create "user" accessor to rewrite user association.
-<pre>
 ```ruby
 def user
   if _user_.nil?
@@ -41,7 +38,6 @@ def user=(u)
   self._user_ = u
 end
 ```
-</pre>
 If we don't have user, "worklog.user" return new User object with given email address and name = 'Unknown User' (we'll never store it to db).  This solution is good, because it encapsulate changes. We don't need to change any code outside of WorkLog and Mailman since we keep using User Association across all codes, as it is now. Also it avoid work_log -> email_address -> user join. 
    
 When we get an incoming email from someone not in our system :
