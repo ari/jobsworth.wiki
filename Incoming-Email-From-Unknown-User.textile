@@ -4,44 +4,46 @@ We can't create work logs from incoming emails if email author not registered in
 
 h3. Solution
 
-Move WorkLog association from User to EmailAddress
+Add email_address association to WorkLog and use it in Mailman. 
 
 h3. Implementation
 
-Link work_logs to an email_addresses instead of users. But if user who adds a worklog doesn't have an email address at all, keep to link work_logs to users. (polymorphic association).
-  * Create migration to rename user_id to worklogable_id and add worklogable_type in work_logs table.
-  * Change value of worklogable_id and worklogable_type for existing work_logs. We will use 2 SQL commands to implement it.
-    IF user doesn't have email address. No need to change worklogable_id but the value of worklogable_type should be "User" 
-    We can use this SQL query : <br/>
-    <pre>UPDATE work_logs 
-    SET worklogable_type = 'User' 
-    WHERE work_logs.worklogable_id NOT IN (SELECT user_id FROM email_addresses)</pre><br/>
-    IF user has email address. The value of worklogable_id should be default user's email_address and worklogable_type = "EmailAddress".
-    We can use this SQL query :<br/>
-    <pre>UPDATE work_logs 
-    SET worklogable_type = 'EmailAddress', worklogable_id = (SELECT email_addresses.id FROM email_addresses 
-    WHERE email_addresses.user_id = work_logs.worklogable_id AND email_addresses .default = 1) 
-    WHERE worklogable_type != 'User'</pre>
-
-  * Change model relation in Worklog .rb, User.rb, EmailAddress.rb
-<pre>class WorkLog < ActiveRecord::Base
-  belongs_to :worklogable, :polymorphic => true
-end
-class EmailAddress < ActiveRecord::Base
-  has_many :work_logs, :as => :worklogable
-end
-class User < ActiveRecord::Base
-  has_many :work_logs, :as => :worklogable
-end
- </pre>
+Link work_logs to an email_addresses and user at the same time in Mailman 
+  * Create migration to add email_address_id in work_logs table.
+  * Change model relation in Worklog .rb, User.rb, EmailAddress.rb.
+```ruby
+..class WorkLog < ActiveRecord::Base
+....belongs_to :email_address
+....belongs_to :_user_, :class_name => "User", :foreign_key => "user_id"
+..end
+..class EmailAddress < ActiveRecord::Base
+....has_many :work_logs
+..end
+..class User < ActiveRecord::Base
+....has_many :work_logs
+..end
+```
+  * In WorkLog model, Create "user" accessor to rewrite user association.
+```ruby
+  ··def user
+  ····if _user_.nil?
+  ......User.new(:name=>"Unknown User", :email=>email_address)
+  ....else
+  ......_user_
+  ....end
+  ··end
+  ..def user=(u)
+  ....self._user_ = u
+  ..end
+```
+  If we don't have user, "worklog.user" return new User object with given email address and name = 'Unknown User' (we'll never store it to db).  This solution is good, because it encapsulate changes. We don't need to change any code outside of WorkLog and Mailman since we keep using User Association across all codes, as it is now. Also it avoid work_log -> email_address -> user join. 
    
 When we get an incoming email from someone not in our system :
   * Create new email_address and link work_log to new email address. but we don't yet know who they are. (user_id will be null)
   * In Task History view, we will display “Unknown User (user@domain.com)”
   * If email has attachment, set user_id = null in project_files table
 
-Change / Add some codes in work_log.rb : 
-  * WorkLog instance should be able to call "user" method. Since WorkLog doesn't belong to User anymore, To prevent broken page (task list page), we need to create “user” method. “user” method will return owner of work_log's email address
+Modify some codes in work_log.rb : 
   * Rename “build_work_added_or_comment” to a better name and modify the codes
 
 Modify Mailman. rb
@@ -58,8 +60,8 @@ create_table "email_addresses", :force => true do |t|
 end
 
 create_table "work_logs", :force => true do |t|
-   t.integer "worklogable_id", :default => 0, :null => false
-   t.string "worklogable_type", :null => false    
+   t.integer "user_id"
+   t.integer 'email_address_id'    
    t.integer "task_id"
    t.integer "project_id", :default => 0, :null => false
    t.integer "company_id", :default => 0, :null => false
