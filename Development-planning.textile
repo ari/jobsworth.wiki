@@ -1,8 +1,10 @@
 Here are a few features planned for addition.
 
-* [[access control]]
+* [[access control]]  COMPLETE
 * [[customisable attributes]]  COMPLETE
 * [[email integration for new tasks]]  
 * [[read and unread status]]  COMPLETE
 * [[resource management]]  COMPLETE
 * [[searching]]
+* [[Incoming Email From Unknown User]]
+* [[SLA]]
