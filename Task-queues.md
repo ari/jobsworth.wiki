@@ -1,4 +1,5 @@
 **Task queues is our response to question "What should I do next?"**
+
 Every task is given a 'weight'.
 Then there is a formula in the system which calculates the weight like this:
   weight = someformula(task) + weight_adjustment
@@ -7,9 +8,11 @@ We should have more people to find good formula. At leas we need to ask 10 manag
 Task weight will be recalculated each night. Also we can create trigger to recalculate weight when task with SLA is created/updated.
 
 **Schema**
+
 Add two fields to 'tasks' table: 'weight' and 'weight_adjustment'
 
 **User interface**
+
 Simple widget, list of 5 tasks.
 Each element is link to task, work via ajax on tasks/list.
 Each element show task name, project, due date, task users, maybe customer?
