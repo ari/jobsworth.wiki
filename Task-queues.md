@@ -20,8 +20,13 @@ Widget can be placed on Tasks page below the triggers panel or on Overview page.
 
 *Important*: this is standalone widget. It should be available on empty page, even without layout/menu.  
 Very, very minimalistic just five links with minimal info about tasks.
-*Benefits of standalone minimalistic widget*: 
+
+*Benefits of standalone minimalistic widget*:
+
 * Very fast page. User shouldn't wait until task list, filters, tags, menu, last task, etc. is loaded.
+
 * Low cognitive load. User should be concentrated on what to do next.
+
 * Integration with other services. I would be happy to have it integrated with Gmail and iGoogle.
+
 * Easy to create mobile version. To be clear, list of 5 tasks on page without any other content is ready for mobile from the box.
