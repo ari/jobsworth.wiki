@@ -1,3 +1,6 @@
+*This feature has been implemented.*
+
+
 Clocking IT interacts with the outside world in several ways already: the web interface, Google widgets, and outgoing email notifications. This proposal extends the email process to include receiving emails back into CIT and creating new tasks.
 
 h3. Use cases
