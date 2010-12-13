@@ -50,7 +50,12 @@ Modify some codes in work_log.rb :
 
 Modify Mailman. rb
   * Since we can get an incoming email from someone not in our system, We have to make sure Notifications.unknown_from_address is only used for task creation
-  
+
+h3. Further enhancements
+
+* Remove the existing field in tasks which allows for one or more custom email addresses to be added as notifications for a task. That can now go into the new relationship.
+* we need a UI to assign orphan email addresses to a user
+
 h3. Database Schemas
 
 <pre>
