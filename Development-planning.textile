@@ -8,3 +8,4 @@ Here are a few features planned for addition.
 * [[searching]]
 * [[Incoming Email From Unknown User]]
 * [[SLA]]
+* [[Task queues]]
