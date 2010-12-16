@@ -1,0 +1,50 @@
+h3. Task queues is our response to question "What should I do next?"
+
+Every task is given a 'weight'.
+Then there is a formula in the system which calculates the weight like this:
+
+```ruby
+weight = someformula(task) + weight_adjustment
+```
+This is hardest part to develop. Formula can include SLA, due date, estimate, task's age, severity, priority, dependencies.
+We should have more people to find good formula. At leas we need to ask 10 managers: "How you rate importance of task by its attributes?"
+Task weight will be recalculated each night across the whole system, and as a trigger on saving each task. Also we can create trigger to recalculate weight when task with SLA is created/updated.
+
+In the first version of this feature, use this forumula for the purposes of testing:
+
+```ruby
+def someformula(task)
+  return task_num
+end
+```
+
+h4. Schema
+
+Add two fields to [tasks] table:
+* weight
+* weight_adjustment
+
+h4. User interface
+
+* Widget on the right side of the task list view which shows task names.
+
+=== next ===
+Some task [snooze]
+Another task
+A third task
+A 4th task
+One more
+==== later ===
+
+Later and today are headings. There are no tasks under 'later'.
+
+* Each element is link to task, clicking on it opens the task by ajax
+* First task is in larger font than the rest
+* "Snooze" button next to first item. Clicking it causes that item to be given a weight_adjustment which is the minimum sufficient to move that task out of today and into tomorrow. That is, if the last task for 'today' has a score of 123, then the weight_adjustment is adjusted to give the top task a score of 122.
+* you can drag a task onto the 'later' heading which then does exactly the same thing as "snooze"
+* 5 tasks are displayed. Only show tasks which are:
+** resolution: open
+** assigned to logged in user
+
+
+
