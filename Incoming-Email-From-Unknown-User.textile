@@ -1,3 +1,5 @@
+*This feature has now been implemented.*
+
 h3. Current problem
 
 We can't create work logs from incoming emails if email author not registered in app.
