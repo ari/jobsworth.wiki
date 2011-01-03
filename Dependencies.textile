@@ -2,7 +2,7 @@ h2. Feature status: design (do not start coding)
 
 Although we have dependencies, they aren't terribly useful. Some things they need to do:
 
-* stop child tasks from being worked on
+* stop child tasks from being worked on (maybe?)
 * stop child tasks from being closed
 * draw on the gantt chart in the right place
 * affect the weight of the children
@@ -28,3 +28,21 @@ You can add many tasks. If you add a date, then the text appears:
   @12 January 2011     X@
 
 in the same place. If you try to add another date, the new date replaces the old date. It is possible however to have a date AND one or more tasks.
+
+h2. Effects of dependencies
+
+If a task depends on another (open) task or on a date which has not yet arrived, then:
+
+# it displays greyed-out in the task list
+# it cannot be closed (validation message "This task cannot be closed until everything it is waiting for is done first.")
+# cannot have worklogs added
+# weighting calculations are adjusted
+
+h2. Start to start, finish to start
+
+To implement fine grained dependencies (see http://office.microsoft.com/en-us/project-help/choose-the-right-type-of-task-dependency-HA001220848.aspx ) we could add options to task dependencies:
+
+* 'is finished' (that is, all the effects above apply until the other task is closed)
+* 'is started' (all the effects above apply until the other task has some worklog added)
+
+This doesn't cover all the task relationships, but is enough for 99% of what we need.
