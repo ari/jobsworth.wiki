@@ -21,10 +21,10 @@ h4. Wait until
 The little thing to the right is the standard calendar widget. The text in the field disappears as soon as the field gets focus. You can type either a date, or a task number or task title in the field. Autocomplete allows you to choose a task.
 Once you add a task, the text appears below this field:
 
-  #123 Some task      X
+  @#123 Some task      X@
 
 You can add many tasks. If you add a date, then the text appears:
 
-  12 January 2011     X
+  @12 January 2011     X@
 
 in the same place. If you try to add another date, the new date replaces the old date. It is possible however to have a date AND one or more tasks.
