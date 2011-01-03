@@ -6,6 +6,7 @@ h3. Planning
 * [[SLA]]
 * [[Task queues]]
 * [[Unified searching]]
+* [[Dependencies]]
 
 h3. Complete
 
