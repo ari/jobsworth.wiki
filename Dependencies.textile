@@ -1,0 +1,30 @@
+Feature status: design (do not start coding)
+
+Although we have dependencies, they aren't terribly useful. Some things they need to do:
+
+* stop child tasks from being worked on
+* stop child tasks from being closed
+* draw on the gantt chart in the right place
+* affect the weight of the children
+
+This [[task|https://github.com/ari/jobsworth/issues#issue/120]] is quite interesting.
+
+Also, in the UI, the current concept of 'wait until' needs to be merged with task dependencies. "wait until" reflects an external dependency on a date which isn't linked to another task. For instance, it might be the expiry date of a license or a potential customer lead who says "don't call me for 2 weeks"
+
+h2.  User interface
+
+A new block with the layout:
+
+h4. Wait until
+[  task or date...        ]  []
+
+The little thing to the right is the standard calendar widget. The text in the field disappears as soon as the field gets focus. You can type either a date, or a task number or task title in the field. Autocomplete allows you to choose a task.
+Once you add a task, the text appears below this field:
+
+  #123 Some task      X
+
+You can add many tasks. If you add a date, then the text appears:
+
+  12 January 2011     X
+
+in the same place. If you try to add another date, the new date replaces the old date. It is possible however to have a date AND one or more tasks.
