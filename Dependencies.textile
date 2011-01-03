@@ -1,4 +1,4 @@
-Feature status: design (do not start coding)
+h2. Feature status: design (do not start coding)
 
 Although we have dependencies, they aren't terribly useful. Some things they need to do:
 
