@@ -6,7 +6,7 @@ This [[task|https://github.com/ari/jobsworth/issues#issue/120]] is quite interes
 
 Also, in the UI, the current concept of 'wait until' needs to be merged with task dependencies. "wait until" reflects an external dependency on a date which isn't linked to another task. For instance, it might be the expiry date of a license or a potential customer lead who says "don't call me for 2 weeks".
 
-[[https://photos-3.dropbox.com/i/o/yByQM8bQxg6QhKC25NrPstOnMF6CDm5T5rDuuCIOwyU/14832257/1294286400/3f610d7]]
+[[https://photos-3.dropbox.com/i/o/yByQM8bQxg6QhKC25NrPstOnMF6CDm5T5rDuuCIOwyU/14832257/1294286400/3f610d7?img.jpg]]
 
 h2.  User interface
 
