@@ -45,7 +45,7 @@ A 4th task
 One more
 ==== later ===
 
-Later and today are headings. There are no tasks under 'later'.
+Next and Later are headings. There are no tasks under 'later'.
 
 * Each element is link to task, clicking on it opens the task by ajax
 * First task is in larger font than the rest
