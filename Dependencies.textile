@@ -38,6 +38,8 @@ It is only enabled if the comment is marked as "public". If this checkbox is tic
 
   @Customer response      X@
 
+A new task.wait_for_customer boolean is needed to support this.
+
 [[http://dl.dropbox.com/u/14832257/jobsworth/snooze_until.jpg]]
 
 h2. Effects of dependencies
