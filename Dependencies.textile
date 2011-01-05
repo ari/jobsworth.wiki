@@ -1,15 +1,12 @@
 h2. Feature status: design (do not start coding)
 
-Although we have dependencies, they aren't terribly useful. Some things they need to do:
-
-* stop child tasks from being worked on (maybe?)
-* stop child tasks from being closed
-* draw on the gantt chart in the right place
-* affect the weight of the children
+Although we have dependencies, they aren't terribly useful.
 
 This [[task|https://github.com/ari/jobsworth/issues#issue/120]] is quite interesting.
 
-Also, in the UI, the current concept of 'wait until' needs to be merged with task dependencies. "wait until" reflects an external dependency on a date which isn't linked to another task. For instance, it might be the expiry date of a license or a potential customer lead who says "don't call me for 2 weeks"
+Also, in the UI, the current concept of 'wait until' needs to be merged with task dependencies. "wait until" reflects an external dependency on a date which isn't linked to another task. For instance, it might be the expiry date of a license or a potential customer lead who says "don't call me for 2 weeks".
+
+[[https://photos-3.dropbox.com/i/o/yByQM8bQxg6QhKC25NrPstOnMF6CDm5T5rDuuCIOwyU/14832257/1294286400/3f610d7]]
 
 h2.  User interface
 
