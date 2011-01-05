@@ -7,6 +7,7 @@ h3. Planning
 * [[Task queues]]
 * [[Unified searching]]
 * [[Dependencies]]
+* [[Due date]]
 
 h3. Complete
 
