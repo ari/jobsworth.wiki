@@ -20,6 +20,7 @@ A new database field in the task table called "targetDate". It will be displayed
     return (dueDate - estimate) if dueDate != nil
     return task.milestone.date if task.milestone.date != nil
     return nil
+  end
 ```
 
 * A rollover on the target date field will show:
