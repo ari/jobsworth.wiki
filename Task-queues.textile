@@ -18,6 +18,15 @@ def someformula(task)
 end
 ```
 
+h4. Nil weight
+
+Any tasks which is is not resolution 'open' or is snoozed for any reason (dependent task, date, etc) will be given a nil weight and not be passed to the someforumula at all.
+
+h4. Triggering changes
+
+Weight calculation is performed on every task when it is changed for any reason (including by having a trigger change it). It is also performed on all open tasks every night by a cron job.
+
+
 h4. Schema
 
 Add two fields to [tasks] table:
@@ -29,7 +38,7 @@ h4. User interface
 * Widget on the right side of the task list view which shows task names.
 
 === next ===
-Some task [snooze]
+Some task
 Another task
 A third task
 A 4th task
@@ -40,11 +49,8 @@ Later and today are headings. There are no tasks under 'later'.
 
 * Each element is link to task, clicking on it opens the task by ajax
 * First task is in larger font than the rest
-* "Snooze" button next to first item. Clicking it causes that item to be given a weight_adjustment which is the minimum sufficient to move that task out of today and into tomorrow. That is, if the last task for 'today' has a score of 123, then the weight_adjustment is adjusted to give the top task a score of 122.
-* you can drag a task onto the 'later' heading which then does exactly the same thing as "snooze"
-* 5 tasks are displayed. Only show tasks which are:
-** resolution: open
-** assigned to logged in user
+* you can drag a task onto the 'later' heading which then causes that item to be given a weight_adjustment which is the minimum sufficient to move that task out of today and into tomorrow. That is, if the last task for 'today' has a score of 123, then the weight_adjustment is adjusted to give the top task a score of 122.
+* 5 tasks are displayed. Only show tasks which are assigned to logged in user
 
 
 
