@@ -28,6 +28,10 @@ A new database field in the task table called "targetDate". It will be displayed
 ** "Manually overridden"
 
 
+h3. Repetitions
+
+The existing due date field supports repetitions (eg "every month"). This functionality would be completely removed since it as no place in a project management system. Outlook or other reminder systems are more suited to these sorts of tasks with no workflow (eg are never closed).
+
 h1. Phase two
 
 The following features can come after the above is developed.
