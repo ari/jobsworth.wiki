@@ -4,7 +4,7 @@ h2. Phase one
 
 h3. Wait until
 
-This will be moved into its own section called "snooze" and is documented with [[Dependencies]]. For the most part, people using due date today probably mean "wait until" and so that will be be the primary way to set a date on a task.
+This will be moved into its own section called "snooze" and is documented with [[Dependencies]].
 
 h3. Target date
 
