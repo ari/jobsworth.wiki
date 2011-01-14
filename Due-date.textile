@@ -8,7 +8,7 @@ This will be moved into its own section called "snooze" and is documented with [
 
 h3. Target date
 
-A new database field in the task table called "targetDate". It will be displayed in the UI exactly where 'due date' is currently shown and will be shown like this:
+Change the label in the UI from 'due date' to 'target date'. The field is not a text entry box but rather a text string like this:
 
   @Target date:   12 January  override@
 
@@ -16,12 +16,14 @@ A new database field in the task table called "targetDate". It will be displayed
 * Target date will be calculated as follows
 
 ```ruby
-  def calculateTargetDate
+  def targetDate
     return (dueDate - estimate) if dueDate != nil
     return task.milestone.date if task.milestone.date != nil
     return nil
   end
 ```
+
+If nil, then it displays "Not set".
 
 * A rollover on the target date field will show:
 ** "From milestone ABC", or
@@ -48,10 +50,11 @@ Every user is given a grid of 7 boxes with days of the week. They can type a num
 
 For now, we just translate date to day-of-week but later we may deal with real dates and holidays.
 
-h3. Task target dates
+h3. Task estimated date
 
-calculateTargetDate can now be improved as follows:
+( A new database field in the task table called "estimatedDate". 
+* when weight is recalculated each night, each task is put in order and the task time estimate used to calculate an expected estimate date for that task unless one is already assigned. That is, take the tasks assigned in order. Then the first task gets an estimatedDate of today. The next task also gets today, and the next until a day's worth of tasks are allocated, then the next task gets tomorrow.
 
-* when weight is recalculated each night, each task is put in order and the task time estimate used to calculate an expected target date for that task unless one is already assigned.
+If a tasks' weight is altered (say a user changes the priority), then we immediately recalculate the task estimate by looking at the task immediately higher than it in the weight queue and using the same date. It will probably be too intensive to shift every task in the system at this time, so that might need to wait until the nightly run. Or hourly run if it is fast enough.
 
 [[http://dl.dropbox.com/u/14832257/jobsworth/target_date.jpg]]
