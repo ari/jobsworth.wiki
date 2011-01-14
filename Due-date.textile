@@ -1,4 +1,4 @@
-h2. Feature status: design (do not start coding)
+h1. Phase one
 
 "Due date" and "wait until" date are confusing and difficult to use properly.
 
