@@ -36,11 +36,11 @@ h2. Phase two
 
 The following features can come after the above is developed.
 
-h2. Estimates
+h3. Estimates
 
 Every task will need to be given an estimate if the user has no assigned one. To do so, add a new field project.default_estimate. Any task without an estimate will be given a default estimate. Note that it is important to see the difference between a real estimate assigned and an estimate given by default, so ideally the never store the default estimate in the task but just get it through the join to project.
 
-h2. User hours
+h3. User hours
 
 Every user is given a grid of 7 boxes with days of the week. They can type a number (float) in that box to designate the number of hours in that day they expect to work. Holidays and other improvements can come in the future, so write code with that in mind. We need an accessor function like:
 
@@ -48,7 +48,7 @@ Every user is given a grid of 7 boxes with days of the week. They can type a num
 
 For now, we just translate date to day-of-week but later we may deal with real dates and holidays.
 
-h2. Task target dates
+h3. Task target dates
 
 calculateTargetDate can now be improved as follows:
 
