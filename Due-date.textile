@@ -22,12 +22,15 @@ Change the label in the UI from 'due date' to 'target date'. The field is not a 
     return nil
   end
 ```
+
 BTW, we already have method Task#due_date, database field, where due date is stored, is named tasks.due_at
+
 ```ruby
 def due_date
     due_at || milestone.try(:due_at)
 end
 ```
+
 If nil, then it displays "Not set".
 
 * A rollover on the target date field will show:
