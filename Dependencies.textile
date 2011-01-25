@@ -1,5 +1,3 @@
-h2. Feature status: design (do not start coding)
-
 Although we have dependencies, they aren't terribly useful.
 
 This [[task|https://github.com/ari/jobsworth/issues#issue/120]] is quite interesting.
