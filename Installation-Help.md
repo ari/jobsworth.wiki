@@ -1,9 +1,9 @@
 # Installation guides
 
-[[Ubuntu 10.04 and version 1.4]] <Latest>
+## Latest Version Guide(s):  
+[[Ubuntu 10.04 and version 1.4]] 
 
-
-
-Ubuntu 10.04 and version ______
+### Older Version Guides:  
+Ubuntu 10.04 and unknown version  
 [[How-to-install-ClockingIT-Ari-version-on-Ubuntu-10.04---Instalando-ClockingIT-Versão-Ari-no-Ubuntu-10.04]]
 
