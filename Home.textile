@@ -25,3 +25,7 @@ This is always an area which is falling behind and much help is appreciated here
 h4. Clean up the html/css
 
 Even if you don't know Ruby coding, perhaps you are able to fork the project and help with the cleanup of html. We want to eliminate Prototype, use html tables only when appropriate and make the css clear and readable.
+
+h4. Installation Guides  
+
+See [[Installation-Help]] for documentation on installation.
