@@ -1,0 +1,20 @@
+[March 5, 2011] - Preparing to enter details here for the latest version... Stay tuned!
+
+## This page is under revision and therefore should not be relied on as a guide until it is completed.
+
+Pre-installation setup  
+Install Ubuntu 10.04 LTS  
+Pre-determine username and passwords you'll use for: root user, mysql user, Clocking It admin  
+Installation  
+Packages install
+source for clockingit
+apt-get packages 
+ruby gem packages
+Configuration
+mysql
+CIT customization - setup.rb
+Apache configuration
+Virtual hosting
+Separate server reverse proxying (optional)
+
+Notes: RVM Passenger
