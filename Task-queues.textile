@@ -53,4 +53,11 @@ Next and Later are headings. There are no tasks under 'later'.
 * 5 tasks are displayed. Only show tasks which are assigned to logged in user
 
 
+h3. The formula
 
+h4. Basic design goals
+
+* cannot rely on Ruby code (security holes, too hard for users to adjust)
+* flexible parameters, definable per company
+* criteria based on task attributes and custom attributes
+* think about linear, logarithmic and other scaling factors
