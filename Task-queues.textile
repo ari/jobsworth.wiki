@@ -43,13 +43,11 @@ Another task
 A third task
 A 4th task
 One more
-==== later ===
-
-Next and Later are headings. There are no tasks under 'later'.
+[more]
 
 * Each element is link to task, clicking on it opens the task by ajax
 * First task is in larger font than the rest
-* you can drag a task onto the 'later' heading which then causes that item to be given a weight_adjustment which is the minimum sufficient to move that task out of today and into tomorrow. That is, if the last task for 'today' has a score of 123, then the weight_adjustment is adjusted to give the top task a score of 122.
+* you can drag a task into a different order, which adjusts the weight
 * 5 tasks are displayed. Only show tasks which are assigned to logged in user
 
 
@@ -61,3 +59,43 @@ h4. Basic design goals
 * flexible parameters, definable per company
 * criteria based on task attributes and custom attributes
 * think about linear, logarithmic and other scaling factors
+
+h4. Schema
+
+[weight_score]
+id
+name
+weight
+type (enum)
+exponent (default is 1)
+controlled_by
+
+The options for the type enum are:
+
+* task_age (days)
+* last_comment_age (days)
+* fixed
+* 
+
+Controlled_by is polymorphic relation to one of:
+
+* client
+* project
+* company
+
+All fields must be not null.
+
+h4. Formula
+
+For any given task, all weight_score records are found which join via controlled_by to the task's clients or project. Also all weight_scores linked to the current company are loaded. Then each of these records are iterated through:
+
+```ruby
+foreach weight_score as w {
+  if (w.type == "fixed")
+    task.weight = task.weight + w.weight
+  if (w.type == "task_age")
+    task.weight = task.weight + (w.weight * (task_age ^ w.exponent))
+  if (w.type == "last_comment_age")
+    task.weight = task.weight + (w.weight * (last_comment_age ^ w.exponent))
+}
+```
