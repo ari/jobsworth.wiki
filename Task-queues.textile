@@ -1,4 +1,4 @@
-h3. Task queues is our response to question "What should I do next?"
+h2. Task queues is our response to question "What should I do next?"
 
 Every task is given a 'weight'.
 Then there is a formula in the system which calculates the weight like this:
@@ -51,7 +51,7 @@ One more
 * 5 tasks are displayed. Only show tasks which are assigned to logged in user
 
 
-h3. The formula
+h2. The algorithm
 
 h4. Basic design goals
 
@@ -82,20 +82,32 @@ Controlled_by is polymorphic relation to one of:
 * client
 * project
 * company
+* property_value
 
 All fields must be not null.
 
 h4. Formula
 
-For any given task, all weight_score records are found which join via controlled_by to the task's clients or project. Also all weight_scores linked to the current company are loaded. Then each of these records are iterated through:
+For any given task, all weight_score records are found which join via controlled_by to the task's clients, property_value or project. Also all weight_scores linked to the current company are loaded. Then each of these records are iterated through:
 
 ```ruby
-foreach weight_score as w {
-  if (w.type == "fixed")
-    task.weight = task.weight + w.weight
-  if (w.type == "task_age")
-    task.weight = task.weight + (w.weight * (task_age ^ w.exponent))
-  if (w.type == "last_comment_age")
-    task.weight = task.weight + (w.weight * (last_comment_age ^ w.exponent))
+def calculate_weight(task) {
+  if (!task.open) return nil
+  if (task.snooze_for_customer) return nil
+  if (task.snooze_until_date > today) return nil
+
+  weight = task.weight_adjustment
+
+  ws_list = find all weight_score records joined to the task in some way
+
+  foreach ws_list as w {
+    if (w.type == "fixed")
+      weight = weight + w.weight
+    if (w.type == "task_age")
+      weight = weight + (w.weight * (task_age ^ w.exponent))
+    if (w.type == "last_comment_age")
+      weight = weight + (w.weight * (last_comment_age ^ w.exponent))
+  }
+  return weight
 }
 ```
