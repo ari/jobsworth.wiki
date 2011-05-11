@@ -60,7 +60,7 @@ controlled_by
 
 The options for the type enum are:
 * task_age (days)
-* last_comment_age (days)
+* last_public_comment_age (days)
 * overdue (days)
 * fixed
 
@@ -114,7 +114,7 @@ We also need the explanatory text:
 Type menu options:
 * Fixed weight
 * Weight per day since creation
-* Weight per day since last comment
+* Weight per day since last public comment
 * Weight per day overdue
 
 
