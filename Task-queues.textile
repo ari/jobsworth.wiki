@@ -1,30 +1,18 @@
 h2. Task queues is our response to question "What should I do next?"
 
 Every task is given a 'weight'.
-Then there is a formula in the system which calculates the weight like this:
 
-```ruby
-weight = someformula(task) + weight_adjustment
-```
-This is hardest part to develop. Formula can include SLA, due date, estimate, task's age, severity, priority, dependencies.
-We should have more people to find good formula. At leas we need to ask 10 managers: "How you rate importance of task by its attributes?"
 Task weight will be recalculated each night across the whole system, and as a trigger on saving each task. Also we can create trigger to recalculate weight when task with SLA is created/updated.
 
 In the first version of this feature, use this forumula for the purposes of testing:
 
-```ruby
-def someformula(task)
-  return task_num
-end
-```
-
 h4. Nil weight
 
-Any tasks which is is not resolution 'open' or is snoozed for any reason (dependent task, date, etc) will be given a nil weight and not be passed to the someforumula at all.
+Any tasks which is is not resolution 'open' or is snoozed will be given a nil weight.
 
 h4. Triggering changes
 
-Weight calculation is performed on every task when it is changed for any reason (including by having a trigger change it). It is also performed on all open tasks every night by a cron job.
+Weight calculation is performed on every task when it is changed for any reason (including by having a trigger change it). It is also performed on all open tasks every night by a cron job, since many weight factors change daily by age.
 
 
 h4. Schema
@@ -33,7 +21,7 @@ Add two fields to [tasks] table:
 * weight
 * weight_adjustment
 
-h4. User interface
+h4. User interface: Panel
 
 * Widget on the right side of the task list view which shows task names.
 
@@ -71,14 +59,12 @@ exponent (default is 1)
 controlled_by
 
 The options for the type enum are:
-
 * task_age (days)
 * last_comment_age (days)
+* overdue (days)
 * fixed
-* 
 
 Controlled_by is polymorphic relation to one of:
-
 * client
 * project
 * company
@@ -111,3 +97,34 @@ def calculate_weight(task) {
   return weight
 }
 ```
+
+h2. User interface: formula entry
+
+h3. Company preferences
+
+Within the company preferences screen it will be possible to add one or more weight_score lines. Each line will have the following:
+
+[ Name: about 30 chars ]
+[ type menu ] [ weight int ] [ exponent ]
+
+We also need the explanatory text:
+
+  Each line you add below will add the weight of tasks across the entire company. Add larger weights to make those tasks score a higher value and become more important. Use negative weights to decrease the importance of the task. The exponent designates how quickly the weight ramps up as the age gets larger.
+
+Type menu options:
+* Fixed weight
+* Weight per day since creation
+* Weight per day since last comment
+* Weight per day overdue
+
+
+h3. Project
+
+The same user interface, except the text reads:
+
+  Each line you add below will add the weight of tasks which are attached to this project. Add larger weights to make those tasks score a higher value and become more important. Use negative weights to decrease the importance of the task. The exponent designates how quickly the weight ramps up as the age gets larger.
+
+h3. Client
+
+h3. Property value
+
