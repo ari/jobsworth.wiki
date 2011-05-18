@@ -1,4 +1,4 @@
-[[Due date]] is synonymous with Target date
+[[Due date]] is alias with Target date
 
 In this [issue](https://github.com/ari/jobsworth/issues/159) was announced about a bug in the target date.
 
