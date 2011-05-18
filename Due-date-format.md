@@ -37,7 +37,7 @@ d) Ari from Australia (UTC +10) has
 current time= 17/05/2011 19:00
 due date= 18/05/2011.
 
-Conclusion- If Anatoliy set due date to 18/05/2011, Juan does not have any chance to do the task on time.
+**Conclusion- If Anatoliy set due date to 18/05/2011, Juan does not have any chance to do the task on time.**
 
 
 ### Way 2- Storage due date, as only date, without time and without timezone
@@ -60,7 +60,7 @@ d) Ari from Australia (UTC +10) has
 current time= 18/05/2011 00:00      ( oops! )
 due date= 18/05/2011.
 
-Conclusion- If Juan set due date to 18/05/2011, Ari does not have any chance to do the task on time.
+**Conclusion- If Juan set due date to 18/05/2011, Ari does not have any chance to do the task on time.**
 
 
 ### Way 3 - Storage due date, as date with time, with timezone.
@@ -84,7 +84,7 @@ current time= 18/05/2011 00:00
 due date= 18/05/2011 14:00             ( OK! ).
 
 
-Conclusion- If we store due date, as date with time, with timezone, and Juan set due date to 18/05/2011 00:00, Ari have chance to do the task on time.
+**Conclusion- If we store due date, as date with time, with timezone, and Juan set due date to 18/05/2011 00:00, Ari have chance to do the task on time.**
 
 
 If we'll store duedate as date + time, we'll can successfully use the method distance_of_time_in_words(). It works well for the 'last comment' in tasks grid list.
