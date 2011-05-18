@@ -1,9 +1,9 @@
 [[Due date]] is synonymous with Target date
 
-In the [issue](https://github.com/ari/jobsworth/issues/159) was announced about a bug in the target date.
+In this [issue](https://github.com/ari/jobsworth/issues/159) was announced about a bug in the target date.
 
 
-### I considered three ways to store task due date, and draw conclusions.
+### Consider three ways to store task due date, and draw conclusions.
 Way 1 - Storage due date, as only date, without time, but with timezone;
 Way 2 - Storage due date, as only date, without time and without timezone;
 Way 3 - Storage due date, as date with time.
