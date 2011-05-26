@@ -5,12 +5,12 @@ h3. Planning
 * [[Incoming Email From Unknown User]]
 * [[SLA]]
 * [[Unified searching]]
-* [[Dependencies]]
 * [[Due date]]
 
 h3. Complete
 
 * [[Task queues]]
+* [[Dependencies]]
 * [[searching]]
 * [[email integration for new tasks]]  
 * [[access control]]
