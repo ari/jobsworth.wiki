@@ -42,7 +42,7 @@ Now reapply your patch on top of the latest changes:
 <pre>$ git checkout my_new_branch</pre>
 <pre>$ git rebase dev</pre>
 
-No conflicts? Tests still pass? Change still seems reasonable to you? Then move on.
+<h5> No conflicts? Tests still pass? Change still seems reasonable to you? Then move on.</h5>
 
 <h4> 1.5 Issue a Pull Request </h4>
 We prefer small well commented requests rather than one big merge which we have to then pull apart to get to merge properly.
