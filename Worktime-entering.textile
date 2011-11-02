@@ -12,7 +12,7 @@ Some of these images represent just the right column of the task edit view. That
 
 * The task title and description have been moved from the left column to the middle
 * The task title and description are now "edit in place". We need a good jquery library to do this. This also means that you do not need to press save in order to change these fields. Data change is immediate. In the long term the "save" button will be renamed "send message".
-* The new banner across the top contains a timer. That is completely client-side, implemented in javascript. If you reload this page or move to another task, that time starts again from 0. That time is not recorded anywhere unless you press 'save'.
+* The new banner across the top of the task contains a timer. That is completely client-side, implemented in javascript. If you reload this page or move to another task, that time starts again from 0. That time is not recorded anywhere unless you press 'save'.
 * The save button is now a drop down menu. If the user has the "record worktime" preference enabled, then clicking the save button shows a drop down menu of three choices. The first choice creates a worktime record with the value as per the javascript timer. The second choice shows a lightbox in which you can enter worktime (this functionality is identical to the existing functionality). The third option saves the record without any worktime.
 * The pause button stops the timer in the browser. Remember, all this is purely client side. !http://www.openclipart.org/image/23px/svg_to_png/media-playback-pause.png(pause)!
 
@@ -26,6 +26,9 @@ h2. Attachments
 
 In order to simplify the UI, attachments are now hidden behind the paperclip icon. !http://www.openclipart.org/image/18px/svg_to_png/paperclip.png(paperclip)! Once you click on the icon, the existing attachment functionality is available within a lightbox.
 
+h2. Existing timer
+
+Within the current jobsworth you are able to start and stop a timer for one task. This persists server-side, so it continues as you move between tasks. It also displays a panel at the top of the screen next to the jobsworth logo. This new functionality completely replaces the old, and the existing code can be removed.
 
 
 h1. Implementation
