@@ -2,6 +2,7 @@ h1. Goals
 
 * Improve the usability of adding worktime, by reducing the complexity and number of steps
 * Improve visibility of time spent
+* Make it harder to forget to enter worktime
 
 
 h1. Design
@@ -15,6 +16,7 @@ Some of these images represent just the right column of the task edit view. That
 * The new banner across the top of the task contains a timer. That is completely client-side, implemented in javascript. If you reload this page or move to another task, that time starts again from 0. That time is not recorded anywhere unless you press 'save'.
 * The save button is now a drop down menu. If the user has the "record worktime" preference enabled, then clicking the save button shows a drop down menu of three choices. The first choice creates a worktime record with the value as per the javascript timer. The second choice shows a lightbox in which you can enter worktime (this functionality is identical to the existing functionality). The third option saves the record without any worktime.
 * The pause button stops the timer in the browser. Remember, all this is purely client side. !http://www.openclipart.org/image/23px/svg_to_png/media-playback-pause.png(pause)!
+* The pin icon !http://www.openclipart.org/image/16px/svg_to_png/394580430943859083405.png(pin)! starts the persistent timer exactly in the way the existing clock icon does
 
 h2. Worktime properties
 
@@ -28,7 +30,7 @@ In order to simplify the UI, attachments are now hidden behind the paperclip ico
 
 h2. Existing timer
 
-Within the current jobsworth you are able to start and stop a timer for one task. This persists server-side, so it continues as you move between tasks. It also displays a panel at the top of the screen next to the jobsworth logo. This new functionality completely replaces the old, and the existing code can be removed.
+Within the current jobsworth you are able to start and stop a timer for one task. This persists server-side, so it continues as you move between tasks. It also displays a panel at the top of the screen next to the jobsworth logo. This new functionality is preserved without change with the new pin icon. The only difference is that the timer is started with the time already elapsed on the new timer.
 
 
 h1. Implementation
