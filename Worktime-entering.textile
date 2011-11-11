@@ -7,11 +7,7 @@ h1. Goals
 
 h1. Design
 
-!https://photos-2.dropbox.com/i/o/cWu8JeWk8F7-HMUpCEUe6FSEVQwgVcnDA_ewQR3p35Q/14832257/1321138800/e274179/newWorktime_rollovers.png!
-
-!https://photos-3.dropbox.com/i/o/l6yt2i16IWVxUMPXOKJeN5oHIhQ5dc48u-WD0XClq6o/14832257/1321138800/83f485f/newWorktime.png!
-
-!https://photos-4.dropbox.com/i/o/NLvlvapK7FvOLW27PXDPrpEsUuLgc70fBfaGUyYCoe8/14832257/1321138800/ae6f900/worktime_lightbox.png!
+A gallery of images are found "here":http://www.dropbox.com/gallery/14832257/1/jobsworth?h=fa5ff4
 
 Some of these images represent just the right column of the task edit view. That is, the left column with all the fields is largely unchanged from a functional point of view. Key points to notice:
 
