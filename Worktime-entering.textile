@@ -32,5 +32,11 @@ h2. Existing timer
 
 Within the current jobsworth you are able to start and stop a timer for one task. This persists server-side, so it continues as you move between tasks. It also displays a panel at the top of the screen next to the jobsworth logo. This new functionality is preserved without change with the new pin icon. The only difference is that the timer is started with the time already elapsed on the new timer.
 
+h2. Workflow example
+
+* User visits a task page
+* New timer automatically starts
+* User clicks on pin icon
+* Timer at top of the page starts, with the new timer's elapsed time as base
 
 h1. Implementation
