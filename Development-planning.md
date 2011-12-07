@@ -2,7 +2,6 @@ This is a place to write up new features which are in the planning phase
 
 h3. Planning
 
-* [[Worktime entering]]
 * [[Incoming Email From Unknown User]]
 * [[SLA]]
 * [[Unified searching]]
@@ -10,6 +9,7 @@ h3. Planning
 
 h3. Complete
 
+* [[Worktime entering]]
 * [[Task queues]]
 * [[Dependencies]]
 * [[searching]]
