@@ -5,13 +5,31 @@ The task filter is a powerful and quick to use interface to search on tasks. We 
 * resources (this is especially bad now)
 * timeline
 * reports
+* projects (maybe)
 
-h3. Unification
+h3. Where is the filter?
 
-* Some filters are very similar (eg. timeline and tasks) while others are very different (eg. resources and tasks).
-* Would a user expect that the filter they were using in the task list to carry over for when they go to timeline? (eg. all tasks Or would they expect to see the last filter they were using in timeline?
+* In the right column (like task) or in the top of each page.
+* Do we need height or width?
+* Should it appear as part of the page or part of the navigation/layout?
 
-h3. Interface
 
-* Is the same task filter interface expected in all places?
-* Should the user navigate to the right page first (eg. /users) and then perform a search, or do they switch the mode of a generic search UI to make it return different results and display the right page (faster to use, more complex UI)
+h3. Do filters persist?
+
+Task filters stick when you navigate away and come back. Do others?
+
+
+h3. Are all filters implemented like the task filter (free text entry) or are others more 'guided" with checkboxes and menus
+
+Interesting ideas here: http://youtrack.jetbrains.net/ and here http://www.jetbrains.com/youtrack/features/search_filter_issues.html They have managed a nice combination of both.
+
+h3. Do other entities have saved filters or only tasks?
+
+h3. What is the relationship between filters?
+
+If you are looking at the client "Acme" is there an easy way to then look at tasks filters for that client?
+
+h3. Unified search
+
+Should the user navigate to the right page first (eg. /users) and then perform a search, or do they switch the mode of a generic search UI to make it return different results and display the right page (faster to use, more complex UI)
+
