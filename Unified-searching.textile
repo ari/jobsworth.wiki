@@ -33,3 +33,6 @@ h3. Unified search
 
 Should the user navigate to the right page first (eg. /users) and then perform a search, or do they switch the mode of a generic search UI to make it return different results and display the right page (faster to use, more complex UI)
 
+h3. Should filters be on every page? 
+
+If filters display on irrelevant pages, what should be done when user clicks one filter? Navigate to a new page, or load results through ajax and display on current page?
