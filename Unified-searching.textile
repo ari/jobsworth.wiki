@@ -21,7 +21,9 @@ Task filters stick when you navigate away and come back. Do others?
 
 h3. Are all filters implemented like the task filter (free text entry) or are others more 'guided" with checkboxes and menus
 
-Interesting ideas here: http://youtrack.jetbrains.net/ and here http://www.jetbrains.com/youtrack/features/search_filter_issues.html They have managed a nice combination of both.
+Interesting ideas here: http://youtrack.jetbrains.net/ and here http://www.jetbrains.com/youtrack/features/search_filter_issues.html They have managed a nice combination of both. Some parts of jobsworth could do with the GUI approach. For example, the existing reports filter: a checkbox to disable worklogs already exported is helpful. Or a checkbox to hide all closed tasks.
+
+Youtrack solves this by showing a faceted search filter list (as checkboxes) once you perform a search. This idea is nice, but takes up lots of space.
 
 h3. Do other entities have saved filters or only tasks?
 
