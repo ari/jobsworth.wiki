@@ -28,6 +28,8 @@ I think following list can be removed in the SAAS version:
 * project files page
 * triggers
 * wiki
+* emails from unknown
+* multiple email addresses for a user
 
 ## Make project an important context in interaction design
 
@@ -54,3 +56,4 @@ Perhaps we can go even far away, to remove the concept 'company' in the SAAS ver
 We can tie projects to project owners instead of a company. This will encourage more people to use the SAAS service, as he can create his own project and invite people to join the project as long as he has an account. And the invited user can do the same.
 
 This will allow people to participate projects across company boundaries. Suppose a customer working with two company which are both using the SAAS.
+
