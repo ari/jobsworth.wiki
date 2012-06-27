@@ -28,3 +28,16 @@ I think following list can be removed in the SAAS version:
 * triggers
 * wiki
 
+## Make project an important context in interaction design
+
+Context will help simplify the interaction. Just as we have `current working directory` in OS, we can have `current working project`.
+
+Is it a good thing to enforce users to work in specific context? Yes, it's not such flexible as what we have currently, but most of the time, most of people will think and work that way.
+
+A user may sometimes care about all tasks related to him in all projects. That can be shown in his personal page.
+
+Admin may care statics & reports across projects. That's on the admin page.
+
+Sometimes, admin may want to make an advanced query regardless of projects, we can provide that in advanced search. But project-context based interaction is the way we think the system should be used most of the time by most people.
+
+
