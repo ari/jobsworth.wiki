@@ -25,6 +25,7 @@ I think following list can be removed in the SAAS version:
 * services, SLAs
 * organization units
 * custom scripts
+* project files page
 * triggers
 * wiki
 
@@ -45,4 +46,10 @@ Sometimes, admin may want to make an advanced query regardless of projects, we c
 When user creates a new project, he specifies whether the project will track time or not. If later we introduce new features, it's better to make that an option of project as well. For example, if we have implemented project wiki feature, we can make 'wiki' an option of project.
 
 Project is the suitable level that features diverge. We can even have different kind of project, such as code dev project, which may have completely different task UI.
+
+## Can we remove the concept 'company'? 
+
+Perhaps we can go even far away, to remove the concept 'company' in the SAAS version.
+
+We can tie projects to project owners instead of a company. This will encourage more people to use the SAAS service, as he can create his own project and invite people to join the project as long as he has an account.
 
