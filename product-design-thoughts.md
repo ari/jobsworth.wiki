@@ -40,4 +40,9 @@ Admin may care statics & reports across projects. That's on the admin page.
 
 Sometimes, admin may want to make an advanced query regardless of projects, we can provide that in advanced search. But project-context based interaction is the way we think the system should be used most of the time by most people.
 
+## make time tracking an option of project instead of user
+
+When user creates a new project, he specifies whether the project will track time or not. If later we new features, it's better to make that an option of project as well. For example, if we have implemented project wiki feature, we can make 'wiki' an option of project.
+
+Project is the suitable level that features diverge.
 
