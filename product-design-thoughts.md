@@ -44,5 +44,5 @@ Sometimes, admin may want to make an advanced query regardless of projects, we c
 
 When user creates a new project, he specifies whether the project will track time or not. If later we introduce new features, it's better to make that an option of project as well. For example, if we have implemented project wiki feature, we can make 'wiki' an option of project.
 
-Project is the suitable level that features diverge.
+Project is the suitable level that features diverge. We can even have different kind of project, such as code dev project, which may have completely different task UI.
 
