@@ -30,6 +30,7 @@ I think following list can be removed in the SAAS version:
 * wiki
 * emails from unknown
 * multiple email addresses for a user
+* remove gantt chart
 
 ## Make project an important context in interaction design
 
