@@ -26,4 +26,5 @@ I think following list can be removed in the SAAS version:
 * organization units
 * custom scripts
 * triggers
+* wiki
 
