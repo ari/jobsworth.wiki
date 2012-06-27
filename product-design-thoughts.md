@@ -24,4 +24,6 @@ I think following list can be removed in the SAAS version:
 * resources, resource types
 * services, SLAs
 * organization units
+* custom scripts
+* triggers
 
