@@ -40,7 +40,7 @@ Is it a good thing to enforce users to work in specific project context? Yes, it
 
 A user may sometimes care about all tasks related to him in all projects. That can be shown in his personal page.
 
-Admin may care statics & reports across projects. That's on the admin page.
+Admin may care statistics & reports across projects. That's on the admin page.
 
 Sometimes, admin may want to make an advanced query regardless of projects, we can provide that in advanced search. But project-context based interaction is the way we think the system should be used most of the time by most people.
 
