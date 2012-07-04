@@ -58,3 +58,11 @@ We can tie projects to project owners instead of a company. This will encourage 
 
 This will allow people to participate projects across company boundaries. Suppose a customer working with two company which are both using the SAAS.(NOTE: this can be achieved with the concept 'company' as well)
 
+Each user can manage a list of customers, just as he has a list of projects.
+
+Or, if we can't remove the concept, we can make 'company' dependant on user, instead of user dependant on company. This allows projects wihout company(think about github organization).
+
+## Simplify authorization
+
+Currently, jobsworth authorization mechanism is powerful, but complicated. Most of the time, we don't need such fine-tuned control(note we have change logs). I think a project role based authorization mechanism is better. At least, we have following roles on a project: project admin, customer person, project member. We can prefine access rights for each role and base authorization on these roles. This will make things much simpler and useful for end-users.
+
