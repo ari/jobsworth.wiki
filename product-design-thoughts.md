@@ -6,31 +6,28 @@ There're many successful softwares related to 'project management', but each wit
 
 What makes jobsworth special? Personally, I think the biggest feature of jobsworth is **the integration of project management with customer support**.
 
-Most project management tools are only used internally within an organization, without the concept of customer.
+Most project management tools are only used internally within an organization, without the concept of customer. Customers' direct participation in the system enhances communication and facilitates fulfilling tasks. This feature makes jobsworth very suitable for those service-providing companies.
 
-Customers' direct participation in the system enhances communication and facilitates fulfilling tasks.
+Other jobsworth specific features:
 
-This feature makes jobsworth very suitable for those service-providing companies.
+* comprehensive company wide address book
+* replaces email for customer support and dev processes
+* tracking the application of SLAs
+* billing
+
+There are more developer specific systems (eg. Jira) or helpdesk specific systems (eg. Zendesk) or pure project management (Liquidplanner). But jobsworth sits across all those areas.
 
 ## Remove features
-
-We should remove features that're very specific to some companies and features that're trivial in order to simplify the system.
 
 I think following list can be removed in the SAAS version:
 
 * pages
 * news item
-* score rules
-* resources, resource types
-* services, SLAs
-* organization units
 * custom scripts
 * project files page
 * triggers
 * wiki
-* emails from unknown
-* multiple email addresses for a user
-* remove gantt chart
+* gantt chart
 
 ## Make project an important context in interaction design
 
