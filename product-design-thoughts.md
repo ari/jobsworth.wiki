@@ -21,10 +21,8 @@ There are more developer specific systems (eg. Jira) or helpdesk specific system
 
 I think following list can be removed in the SAAS version:
 
-* pages
 * news item
 * custom scripts
-* project files page
 * triggers
 * wiki
 * gantt chart
