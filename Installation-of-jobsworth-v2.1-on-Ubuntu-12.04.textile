@@ -36,7 +36,6 @@ rvm install 1.9.3 --with-iconv-dir=$HOME/.rvm/us
 rvm --default use 1.9.3
 rvm all do gem install bundler
 rvm all do gem install passenger
-rvm all do passenger-install-apache2-module
 
 echo "\
 <VirtualHost *:80>
@@ -57,6 +56,11 @@ echo "\
 </VirtualHost>\
 " | sudo tee -a "/etc/apache2/sites-available/${JW_SERVER}" > /dev/null
 
+
+rvm all do passenger-install-apache2-module
+
+# Note that the next config section will need to be edited to match the exact version of passenger you installed
+# It may also be better to put it into a separate file in /etc/apache2/Includes/passenger.conf (or similar)
 echo "\
 
 # JOBSWORTH SETUP
