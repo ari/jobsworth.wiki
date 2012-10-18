@@ -2,6 +2,7 @@
 
 ## Latest Version Guide(s):  
 [[Installation-of-jobsworth-v2.1-on-Ubuntu-12.04]]
+<br/>
 [[Ubuntu 10.04 and version 1.4]] 
 
 ### Older Version Guides:  
