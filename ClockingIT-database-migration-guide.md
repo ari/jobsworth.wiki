@@ -1,4 +1,4 @@
-This guide is intended to provide basic instructions for database migration process from ClockingIT 0.9.33 to jobsworth 2.1.
+This guide is intended to provide basic instructions for database migration process from ClockingIT 0.9.33 to the latest jobsworth version at master branch.
 The guide gives only the idea of how to migrate so any additional information would be appreciated.
 
 ## Warnings
@@ -68,7 +68,7 @@ and rerun migrate
 $ rake db:migrate
 </pre>
 
-But this two strategies didn't lead me to success.
+But these two strategies didn't lead me to success.
 
 So I manually picked some commits from the set:
 <pre>
@@ -175,7 +175,7 @@ If you still experience problems with columns mismatch then discover error table
 
 ###  Step 3: Migrate database
  
-Unfortunately I can't provide you with exact commands of environment setup during commits iteration especially for old commits because it heavily depends on your environment. But the main idea is to look into README and setup.rb, switch to correct ruby version, setup/update ruby gems, recreate configs in config/ dir (setup.rb would do that for you), and then run "rake db:migrate". 
+Unfortunately I can't provide you with exact commands of environment setup during commits iteration especially for old commits because it heavily depends on your environment. But the main idea is to look into RELEASE NOTES, README and setup.rb, switch to correct ruby version, setup/update ruby gems, recreate configs in config/ dir (setup.rb would do that for you), and then run "rake db:migrate". 
  
 #### 3.1. 
 
