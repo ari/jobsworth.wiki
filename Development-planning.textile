@@ -2,11 +2,12 @@ This is a place to write up new features which are in the planning phase
 
 h3. Planning
 
-* [[Incoming Email From Unknown User]]
-* [[Due date]]
+
 
 h3. Complete
 
+* [[Incoming Email From Unknown User]]
+* [[Due date]]
 * [[SLA]]
 * [[Unified searching]]
 * [[Worktime entering]]
