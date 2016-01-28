@@ -4,6 +4,7 @@ h3. Planning
 
 * [[Roles]]
 * [[Work type]]
+* [[Milestone locking]]
 
 
 h3. Complete
