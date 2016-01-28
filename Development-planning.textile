@@ -3,6 +3,7 @@ This is a place to write up new features which are in the planning phase
 h3. Planning
 
 * [[Roles]]
+* [[Work type]]
 
 
 h3. Complete
