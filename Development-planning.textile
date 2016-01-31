@@ -5,6 +5,7 @@ h3. Planning
 * [[Roles]]
 * [[Work type]]
 * [[Milestone states]]
+* [[Events]]
 
 
 h3. Complete
