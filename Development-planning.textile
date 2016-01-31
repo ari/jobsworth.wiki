@@ -6,6 +6,7 @@ h3. Planning
 * [[Work type]]
 * [[Milestone states]]
 * [[Events]]
+* [[More filters]]
 
 
 h3. Complete
