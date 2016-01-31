@@ -10,6 +10,7 @@ It would be useful to expand on our events and actions. Some useful goals:
 * present a button to the user for state transitions. Eg. instead of setting a new assigned user, changing the task to testing, and adding a comment: it would be useful to have a single button that does all the right things.
 * recurring (cron) emails, for example to send a customer a summary of all tasks opened in the last 30 days and their status
 * escalation. If a task is languishing in a user queue for longer than a defined time (probably depending on severity), it would be useful to bump it by adding a comment or adding another cc user or sending an email to management
+* we currently parse incoming emails and add them to incoming, but we don't assign them to milestones or users. We should be able to do that based on keywords in the incoming emails. We can even do some preliminary processing on emails coming from automated logging systems.
 
 ## Possible solutions
 
