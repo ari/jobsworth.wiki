@@ -32,3 +32,33 @@ The problem with the state engine is how to define events and actions. In effect
 We want to avoid allowing the user to write any Ruby they want for reasons of security and reliability. It would be too easy to break things badly.
 
 We also don't want to create all the complexity and power of Jira/Youtrack. Our needs are simpler.
+
+## Email templates
+
+Part of this work will be to create customisable email templates. We have a few options
+
+#### ERB
+
+* html emails and plaintext need to be written separately
+* no protection against malicious or badly broken content
+
+#### Liquid
+
+* Depends on one company, so possibly limited to that they want
+* A bit simplistic
+* html emails and plaintext need to be written separately
+* solid protection against bad templates
+
+#### Maildown
+
+* https://github.com/schneems/maildown
+* html and plaintext handled easily
+* not sure about protection against bad templates
+
+##### Mustache
+
+https://github.com/mustache/mustache
+
+* html emails and plaintext need to be written separately
+* I think we have good protection against bad templates since we have a lot of control over what objects and attributes are visible
+* More flexibility than Liquid
