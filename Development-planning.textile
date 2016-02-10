@@ -7,7 +7,6 @@ h3. Planning
 * [[Milestone states]]
 * [[Events]]
 * [[More filters]]
-* [[forecast UI]]
 
 
 h3. Complete
