@@ -2,38 +2,52 @@ Currently status is just another task attribute without any special meaning. We 
 
 ## Schema
 
-[ workflow_model ]
-name
-id
--> projects (many to many join)
+A workflow model can be used across multiple projects. Each project must have exactly one model. Although a model right now is just a set of statuses, we expect later for it to also have a set of status transitions (ie. instructions for what happens when you move from one status to another).
 
-[ status_type ]
-id
-name
--> workflow_model (many to many join so they can be reused for several workflows) 
-isEstimatable (boolean)
+    [ workflow_model ]
+    name
+    id
+    -> projects (many to one join)
 
-[ task_estimate ]
--> task
--> status_type
--> work_estimate (minutes?)
+The model is made up of multiple status types. We map this as a many-many join between the model and the status types because it makes sense to reuse common statuses. This also makes it easier to change the model for a project without losing all the data.
 
-[ project_default_estimate ]
--> project
--> status_type
--> work_estimate (minutes?)
+    [ status_type ]
+    id
+    name
+    -> workflow_model (many to many join so they can be reused for several workflows) 
+    isEstimatable (boolean)
 
-[ task ]
--> current_status (status_type)
+Each task can now have an estimate per status.
 
-[ work_log ]
--> status (status_type)
+    [ task_estimate ]
+    -> task
+    -> status_type
+    -> work_estimate (minutes?)
 
-[ milestone_status ]
--> milestone
--> status_type
-start_date
-end_date
+And of course the project default needs to be per status.
+
+    [ project_default_estimate ]
+    -> project
+    -> status_type
+    -> work_estimate (minutes?)
+
+We need to know which status the task is currently at.
+
+    [ task ]
+    -> current_status (status_type)
+
+And let's record the status which the task was pointing to when the worklog was created. If you change the status and save worklog at the same time, then this should point to the *old* status.
+
+    [ work_log ]
+    -> status (status_type)
+
+Milestone start and end is now broken down per status.
+
+    [ milestone_status ]
+    -> milestone
+    -> status_type
+    start_date
+    end_date
 
 ## Migration
 
