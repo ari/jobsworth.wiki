@@ -29,7 +29,7 @@ Each task can now have an estimate per stage.
 
 And of course the project default needs to be per status.
 
-    [ project_default_estimate ]
+    [ project_stage ]
     -> project
     -> stage
     -> work_estimate (minutes?)
@@ -57,7 +57,7 @@ Milestone start and end is now broken down per status.
 
 Any existing 'properties' named "state" should be migrated to the new schema. One Workflow model should be created called "default" which contains all the stage attributes. Any existing task_estimate should be attached to the stage called "development" if there is one, or just the first stage if there isn't. We'll also attach all work_log to that same status.
 
-If there is not 'properties' named 'state' (for example when creating a new tennant), just create a default workflow with stages:
+If there is not properties named 'state' (for example when creating a new tenant or new db), just create a default workflow with stages:
 
 * Review
 * In progress
@@ -77,23 +77,24 @@ Another UI page under 'task stages' with the menu title 'Task stage workflow'. T
 * A dropdown for "Stage workflow"
 * The default estimate will now need to be per stage. The default value for this when creating a new project should be 1 hour.
 
-
 ### Switching workflow models
 
-If you change the workflow model for a project, we might not have the same stages. We need to have a UI to handle how to migrate existing worklogs, estimates and tasks to the new model.
+If you change the workflow model for a project, we might not have the same stages. We need to have a UI to handle how to migrate existing worklogs, estimates and tasks to the new model. For this early implementation, we can skip creating that UI and come back to it.
 
 ## Task edit UI
 
-Currently we have one estimate field per task. Now we'll be needing one per stage where defaultDays is not null.
+Currently we have one estimate field per task. Now we'll be needing one per !stage.defaultDays.nil.
 
 ## Task list UI
 
-When displaying the estimate in any other part of the UI (such as the task list) we should display only the component of the estimate valid for the current status of that task.
+When displaying the estimate in any other part of the UI (such as the task list) we should display the estimate as 4/12 (where 4 is the estimate for the current stage and 12 is the sum of the estimate for all stages including the current state).
 
 ## Work log
 
-When logging work time, we need to track which status that time was logged against. This will then be displayed grouped in the UI. Rather than grouping by user (as currently) we group only by status.
+When logging work time, we need to track which stage that time was logged against. This will then be displayed grouped in the UI to the left of the task edit view. Rather than grouping by user (as currently) we group and display only by stage.
 
 ## Milestone dates
 
-Currently milestones have a start and end date. We'll move those attributes from the milestone to the milestone_status join table so that each status can have its own start and end dates. There is no need to perform validation to ensure they don't overlap and some statuses can have no dates at all, or just one date.
+Currently milestones have a start and end date. We'll move those attributes from the milestone to the milestone_stage join table so that each stage can have its own start and end dates. There is no need to perform validation to ensure they don't overlap and some stages can have no dates at all, or just one date.
+
+When creating a new milestone we allow the user to enter the first starting date and then calculate the rest based on stage.defaultDays.
