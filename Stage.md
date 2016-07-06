@@ -16,7 +16,7 @@ The model is made up of multiple stages. We map this as a many-many join between
     company_id
     id
     name
-    default_sort
+    sort
     -> stage_model (many to many join so they can be reused for several workflows) 
     defaultDays (int)
 
