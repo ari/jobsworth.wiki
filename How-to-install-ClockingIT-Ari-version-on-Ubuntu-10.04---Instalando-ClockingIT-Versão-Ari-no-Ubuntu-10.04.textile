@@ -1,56 +1,55 @@
 Hoping help anyone who has problem in installing of clockingit.
 
-Pensando em ajudar qualquer pessoa que tenha problema na instalação do ClockingIT
 
 1. Install Ubuntu desktop v10.04.
-1. Instalar o Ubuntu desktop v10.04.
+
 
 2. Get update database of Ubuntu.
-2. Atualize a base do Ubuntu.
+
 
 sudo apt-get update
 
 3. Upgrade your Ubuntu S.O.
-3. Atualize o Ubuntu S.O.
+.
 
 sudo apt-get upgrade
 
 4. Get mysql, ruby, rubygems libraries. Someone says ruby v1.9 is much faster than v1.8. I try to install v1.9 before, but the system reports is missing files.
-4. Instale os requisitos. mysql, ruby, rubygems libraries. Alguns dizem que a versão ruby v1.9 é mais rápida que a v1.8, porém, na instalação da versão 1.9 sempre é informado que falta arquivos. Não conseguindo resolver, instalei a 1.8 mesmo..
+
 
 sudo aptitude install apache2 mysql-client mysql-server imagemagick libmagick9-dev ruby-full rubygems git-core libmysqlclient16-dev build-essential rails libmysql-ruby1.8
 
 5. Use gem to install rails v2.3.8.
-5. Instalando versão 2.3.8 do rails.
+
 
 sudo gem install rails -v=2.3.8
 
 6. Install mysql2.
-6. Instalando o mysql2.
+
 sudo gem install mysql2
 
 7. Install erubis.
-7. Instalando o erubis.
+
 sudo gem install erubis
 
 8. Create user in mysql. I use the user name: cit.
-8. Criando usuário no mysql, pode ser qualquer um. Eu usei o cit.
+
 echo "CREATE USER 'cit'@'localhost' IDENTIFIED BY 'cit';" | mysql -u root -p mysql
 
 9. Create database in mysql. I use the database name: cit.
-9. Criando o banco de dados no mysql. também pode ser qualquer nome, coloquei cit.
+
 echo "CREATE DATABASE cit DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci; GRANT ALL ON cit.* TO 'cit'@'localhost' IDENTIFIED BY 'cit'; FLUSH PRIVILEGES;" | mysql -u root -p
 
 10. Choose the installation directory for clockingit. I use folder: /opt
-10. Escolha o direito para instalação. usei o /opt
+
 cd /opt
 
 11. Get the source of clockingit.
-11. Baixe a versão do ClockingIT. Versão testada foi a do Ari
+
 git clone git://github.com/ari/clockingit.git
 
 12. Modify the environment.rb file line 70 under /opt/clockingit/config folder. I don't know is it correct or not. If you don't modify it, it will cause error "undefined method `>' for :version:Symbol.
-12. Altere o arquivo environment.rb. exatamente na linha 70 você verá que está faltando o simbolo do =. esse arquivo fica no diretorio /opt/clockingit/config.
+
 
 sudo nano /opt/clockingit/config/environment.rb
 
@@ -58,42 +57,42 @@ from: config.gem 'fastercsv', :version > '1.5.0'
 to: config.gem 'fastercsv', :version => '1.5.0'
 
 13. Run ruby setup.rb and enter all necessary information.
-13. execute o Setup do ruby e preencha as informações necessárias.
+
 
 cd /opt/clockingit
 ruby setup.rb
 
 14. You will get errors and need to install of missing gems.
-14. Um erro ocorrerá e será necessário instalar o que está faltando, para isso, rode o rake gems.
+
 
 sudo rake gems:install
 
 15. Re-run ruby setup.rb. Please accept to load the DB schema when asked.
-15. Novamente, execute o setupt do ruby. lembre-se de aceitar que o schema seja carregado.
+
 
 ruby setup.rb
 
 16. Once you see tables created in mysql database, you are almost successful. Otherwise, please check if something goes wrong.
-16. Você verá várias tabelas estão sendo criadas. estamos quase no fim. Observe bem para ver se algum erro ocorre.. se tudo terminar bem, uma mensagem de Done! aparecerá no fim.
+
 
 
 17. Install passenger.
-17. Instale o passenger.
+
 
 gem install passenger
 
 18. Install related libraries for passenger apache2 module.
-18. Instale a biblioteca necessária para integrar ao modulo do apache2.
+
 
 apt-get install apache2-prefork-dev libapr1-dev libaprutil1-dev
 
 19. Run passenger-install-apache2-module.
-19. Execute o passenger-install-apache2-module.
+
 
 sudo /var/lib/gems/1.8/bin/passenger-install-apache2-module
 
 20. Create mod file for passenger and paste the following content. Modify the path and version number if you are not same with me.
-20. Crie um arquivo texto, que é o mod para o passenger. Cole o conteúdo abaixo (não esqueça de modificar para os diretorios que voce instalou o ruby se voce nao fez igual ao tutorial).
+
 
 sudo nano /etc/apache2/mods-available/passenger.load
 
@@ -102,7 +101,7 @@ PassengerRoot /var/lib/gems/1.8/gems/passenger-2.2.15
 PassengerRuby /usr/bin/ruby1.8
 
 20. Create site file for apache and paste the following content. Modify the server name and folder pathif you are not same with me.
-20. Crie um arquivo chamado clockingit para que o apache entenda que esse mesmo será um site valido. 
+
 
 sudo nano /etc/apache2/sites-available/clockingit
 
@@ -115,39 +114,36 @@ Options -MultiViews
 
 
 21. Enable mod file.
-21. habilite o mod.
+
 cd /etc/apache2/mods-enabled/
 sudo ln -s ../mods-available/passenger.load passenger.load
 
 22. Enable site file and disable default apache site file.
-22. Habilite o site que voce criou e desabilite o default usado pelo apache. 
+
 sudo a2ensite clockingit
 sudo a2dissite default
 
 23. Reload and restart apache.
-23. Atualize o apache para que ele leia as novas informações e depois reiniei o mesmo..
+
 
 sudo /etc/init.d/apache2 reload
 sudo /etc/init.d/apache2 restart
 
 24. Change the permission of clockingit folder.
-24. Para evitar erros de permissão, modifique-as. todas elas.. ou terás dor de cabeça!
-sudo chmod -R 777 /opt/clockingit
+
 
 25. Check the clockingit web at:
-25. Verifique se o site está no ar e bom uso dele!
+
 
 http://127.0.0.1/
 
 PS: Thank you the guides from aaronperkins and ludolphn, as they help me a lot.
-PS: Obrigado pelos tutoriais base que usei para elaborar esse junto com Michiele. Obrigado também ao aaronperkins e ludolphn.
+
 http://forum.clockingit.com/discussion/383/vm-clockingit-on-ubuntu-server-804/
 http://forum.clockingit.com/discussion/755/installing-ari-branch-on-ubuntu-910/ 
 
 With this version of the post, you can install clockingit on alot of VMs. how mine! you can run the clockingit on the Virtualbox with ubuntu easy..
-Essa versão que postei, pode ser usada em qualquer VM que deseje, usei o VirtualBox e tudo ocorreu bem, para acessar a pagina do Clockingit de fora do Virtualbox, colocar o mesmo como bridger e pronto. tudo funciona normalmente.
 
 
-Não esqueça de implementar o sendmail ou, possívelmente, terá problemas ao criar novas tarefas (erro -> connection refusede (2)). Existem duas correções para este erro. Implementar o sendmail ou desabilitar opçao de notificação nas preferencias.
 
 dont forget of the implements sendmail  or you will get error on create new tasks.. erro like connection refused. have two corrections for this error. Implement the sendmail or uncheck the options in the preferences of clockingIt
