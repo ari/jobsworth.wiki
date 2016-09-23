@@ -10,7 +10,7 @@ Hoping help anyone who has problem in installing of clockingit.
 sudo apt-get update
 
 3. Upgrade your Ubuntu S.O.
-.
+
 
 sudo apt-get upgrade
 
