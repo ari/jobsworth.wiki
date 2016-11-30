@@ -1,4 +1,3 @@
-# Downloading
 # MySQL
 Download MySQL from [MySQL web site](http://dev.mysql.com/downloads/mysql/). You can use Windows (x86, 64-bit), ZIP Archive for manual start/stop for testing.
 Extract zip archive in folder and create new data folder in same folder with bin.
@@ -11,6 +10,11 @@ Extract zip archive in folder and create new data folder in same folder with bin
 In command promt go to MySQL folder and run below commands.<br/>
 `cd bin`<br/>
 `mysqld --defaults-file=../my.ini --initialize-insecure`<br/>
+## Start MySQL
+You can start MySQL in standalone mode with below command.
+`cd bin`<br/>
+`mysqld.exe --defaults-file=../my.ini --standalone`<br/>
 # Tomcat
 Download Tomcat from Apache web site<br/>
+# Installing jobsworth into Tomcat
 # First run
