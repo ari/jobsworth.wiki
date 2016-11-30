@@ -6,6 +6,9 @@ Extract zip archive in folder and create new data folder in same folder with bin
 `basedir = ../`<br/>
 `datadir = ../data`<br/>
 `sql_mode=NO_ENGINE_SUBSTITUTION,STRICT_TRANS_TABLES`<br/>
+`character-set-server = utf8`<br/>
+`collation-server = utf8_unicode_ci`<br/>
+`skip-character-set-client-handshake`<br/>
 ## Initialize MySQL
 In command promt go to MySQL folder and run below commands.<br/>
 `cd bin`<br/>
