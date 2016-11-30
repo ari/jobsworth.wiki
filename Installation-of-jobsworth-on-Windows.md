@@ -1,1 +1,4 @@
-Installing
+# Downloading
+# MySQL
+# Tomcat
+# First run
