@@ -21,7 +21,13 @@ You can start MySQL in standalone mode with below command.
 Download Tomcat from [Apache web site](http://tomcat.apache.org/download-90.cgi). You can use 64-bit Windows zip version.<br/>
 Extract zip archive in folder.
 ## Configuration
+Edit conf\tomcat-users.xml configuration file. Add below line to tomcat-users element:<br/>
+`<role rolename="manager-gui"/>`<br/>
+`<role rolename="admin-gui"/>`<br/>
+`<user username="tomcat" password="s3cret" roles="manager-gui,admin-gui"/>`<br/>
 Edit webapps\manager\WEB-INF\web.xml configuration file. Set max-file-size and max-request-size to 82428800 for uploading war file.
 ## Installing jobsworth
-
+Start Tomcat from command line using startup.bat file in bin folder.<br/>
+Open your browser and go to http://localhost:8080/<br/>
+Type user name and pass (admin/s3cret) for login.<br/>
 ## First run
