@@ -41,3 +41,5 @@ Go to MySQL bin folder and use below command for opening MySQL command line tool
 Type below command for create database.
 `CREATE DATABASE jobsworth CHARACTER SET utf8 COLLATE utf8_unicode_ci;`<br/>
 ## First run
+Shutdown Tomcat with using shutdown.bat file and start with again start.bat.<br/>
+Open jobsworth in your browser [http://localhost:8080/](http://localhost:8080/)<br/>
