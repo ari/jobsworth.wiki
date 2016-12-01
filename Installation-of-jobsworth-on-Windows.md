@@ -34,4 +34,5 @@ Browse jobsworth's ROOT.war file from WAR file to deploy section and deploy.
 ### jobsworth configuration
 Edit conf\context.xml and remove existing configuration in Context element and add jobsworth configuration given in sample.<br/>
 storeroot and cache_path path must be setted. Also folders must be created.<br/>
+### creating jobsworth database
 ## First run
