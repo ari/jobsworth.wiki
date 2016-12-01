@@ -18,7 +18,8 @@ You can start MySQL in standalone mode with below command.
 `cd bin`<br/>
 `mysqld.exe --defaults-file=../my.ini --standalone`<br/>
 # Tomcat
-Download Tomcat from Apache web site<br/>
+Download Tomcat from [Apache web site](http://tomcat.apache.org/download-90.cgi). You can use 64-bit Windows zip version.<br/>
+Extract zip archive in folder.
 ## Configuration
 ## Installing jobsworth
 ## First run
