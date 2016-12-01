@@ -30,4 +30,5 @@ Edit webapps\manager\WEB-INF\web.xml configuration file. Set max-file-size and m
 Start Tomcat from command line using startup.bat file in bin folder.<br/>
 Open your browser and go to [http://localhost:8080/manager/](http://localhost:8080/manager/)<br/>
 Type user name and pass (admin/s3cret) for login.<br/>
+Browse jobsworth ROOT.war file from WAR file to deploy section.
 ## First run
