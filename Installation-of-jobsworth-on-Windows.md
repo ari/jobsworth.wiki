@@ -21,5 +21,7 @@ You can start MySQL in standalone mode with below command.
 Download Tomcat from [Apache web site](http://tomcat.apache.org/download-90.cgi). You can use 64-bit Windows zip version.<br/>
 Extract zip archive in folder.
 ## Configuration
+Edit webapps\manager\WEB-INF\web.xml configuration file. Set max-file-size and max-request-size to 82428800 for uploading war file.
 ## Installing jobsworth
+
 ## First run
