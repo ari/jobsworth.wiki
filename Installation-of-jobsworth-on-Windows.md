@@ -33,6 +33,11 @@ Type user name and pass (admin/s3cret) for login.<br/>
 Browse jobsworth's ROOT.war file from WAR file to deploy section and deploy.
 ### jobsworth configuration
 Edit conf\context.xml and remove existing configuration in Context element and add jobsworth configuration given in sample.<br/>
+Change db settings.<br/>
 storeroot and cache_path path must be setted. Also folders must be created.<br/>
-### creating jobsworth database
+### Creating jobsworth database
+Go to MySQL bin folder and use below command for opening MySQL command line tool.<br/>
+`mysql.exe -u root`<br/>
+Type below command for create database.
+`CREATE DATABASE jobsworth CHARACTER SET utf8 COLLATE utf8_unicode_ci;`<br/>
 ## First run
