@@ -14,7 +14,7 @@ In command promt go to MySQL folder and run below commands.<br/>
 `cd bin`<br/>
 `mysqld --defaults-file=../my.ini --initialize-insecure`<br/>
 ## Start MySQL
-You can start MySQL in standalone mode with below command.
+You can start MySQL in standalone mode with below command.<br/>
 `cd bin`<br/>
 `mysqld.exe --defaults-file=../my.ini --standalone`<br/>
 # Tomcat
@@ -38,8 +38,9 @@ storeroot and cache_path path must be setted. Also folders must be created.<br/>
 ### Creating jobsworth database
 Go to MySQL bin folder and use below command for opening MySQL command line tool.<br/>
 `mysql.exe -u root`<br/>
-Type below command for create database.
+Type below command for create database.<br/>
 `CREATE DATABASE jobsworth CHARACTER SET utf8 COLLATE utf8_unicode_ci;`<br/>
 ## First run
 Shutdown Tomcat with using shutdown.bat file and start with again start.bat.<br/>
 Open jobsworth in your browser [http://localhost:8080/](http://localhost:8080/)<br/>
+Use "admin" as username and use "password" for password.
