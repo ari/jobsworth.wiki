@@ -1,11 +1,14 @@
 This is a step by step rough guide to install jobsworth from scratch in a clean Ubuntu Server 16.10 computer.
 
-Note that this may not work on previous versions of ubuntu since the way to create services has changed since version 15.
-# 0 INSTALLING VIRTUAL MACHINE
-These instructions were tested installing [jobsworth 5.0 beta 2](https://github.com/ari/jobsworth/releases/download/5.0b2/ROOT.war) on a Ubuntu Server 16.10 virtual machine running in Virtual Box on a Windows Host.
-Since Ubuntu Server does not have a visual interface (just command line), you will have to access the website from your host machine.
+Note that this may not work on previous versions of Ubuntu since the way to create services has changed since version 15.
 
-The virtual machine itself can be downloaded from [here](https://github.com/frank-orellana/jobsworth/releases) too if you don't want to configure it yourself.
+**Note:** There's also a script now to execute this installation in the [jobsworth-installer project](https://github.com/frank-orellana/jobsworth-installer). The script basically executes all the steps described below.
+
+# 0 INSTALLING VIRTUAL MACHINE
+These instructions were tested installing [jobsworth 5.0 beta 2](https://github.com/ari/jobsworth/releases/download/5.0b2/ROOT.war) on a Ubuntu Server and Desktop 16.10 and virtual machine running in Virtual Box on a Windows Host.
+If you install Ubuntu Server, it does not have a visual interface (just command line), so you will have to access the website from your host machine.
+
+There is also virtual machine already configured if you don't want to configure it yourself. It can be downloaded from [here](https://github.com/frank-orellana/jobsworth/releases). Otherwise follow the steps below.
 
 You can do this in several ways, what I did was:
 1. SetUp a new Virtual Machine in Virtual Box with a **Bridged Network**
