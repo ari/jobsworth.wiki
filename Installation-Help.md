@@ -1,7 +1,7 @@
 # Installation guides
 
 ## Latest Version Guide(s):  
-[[Installation of jobsworth 5b2 on Ubuntu 16.10 | Jobsworth-5b2-on-Ubuntu-Server-16.10]]
+[[Installation of jobsworth 5 on Ubuntu 16.10 | How to install Jobsworth 5 on Ubuntu 16.10]]
 <br/>
 [[Installation-of-jobsworth-on-Windows]] 
 
