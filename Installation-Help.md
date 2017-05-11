@@ -5,11 +5,13 @@
 <br/>
 [[Installation-of-jobsworth-on-Windows]] 
 
-### Older Version Guides:  
-<br/>
-[[Installation-of-jobsworth-v2.1-on-Ubuntu-12.04]]
-<br/>
-[[Ubuntu 10.04 and version 1.4]]
-<br/>
-Ubuntu 10.04 and unknown version  
-[[How-to-install-ClockingIT-Ari-version-on-Ubuntu-10.04]]
+
+<details>
+  <summary>Older Version Guides (Click to expand)</summary>
+  [[Installation-of-jobsworth-v2.1-on-Ubuntu-12.04]]
+  <br/>
+  [[Ubuntu 10.04 and version 1.4]]
+  <br/>
+  Ubuntu 10.04 and unknown version  
+  [[How-to-install-ClockingIT-Ari-version-on-Ubuntu-10.04]]
+</details>
