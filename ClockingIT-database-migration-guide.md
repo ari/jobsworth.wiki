@@ -1,4 +1,7 @@
 This guide is intended to provide basic instructions for database migration process from ClockingIT 0.9.33 to the latest jobsworth version at master branch.
+
+> There's also a new **[automatic script](https://github.com/frank-orellana/jobsworth-installer/tree/master/migration-from-hosted)** to migrate the data from hosted in the **[jobsworth-installer project](https://github.com/frank-orellana/jobsworth-installer)**. You can migrate the data directly to a new version of jobsworth installed in your system.
+
 The guide gives only the idea of how to migrate so any additional information would be appreciated.
 
 ## Warnings
