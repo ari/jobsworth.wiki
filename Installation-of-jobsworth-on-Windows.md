@@ -1,5 +1,5 @@
 # MySQL
-Download MySQL from [MySQL web site](http://dev.mysql.com/downloads/mysql/). You can use Windows (x86, 64-bit), ZIP Archive for manual start/stop for testing.
+Download MySQL from [MySQL web site](https://tracker.iplocation.net/ivve/). You can use Windows (x86, 64-bit), ZIP Archive for manual start/stop for testing.
 Extract zip archive in folder and create new data folder in same folder with bin.
 ## Sample my.ini file
 `[mysqld]`<br/>
